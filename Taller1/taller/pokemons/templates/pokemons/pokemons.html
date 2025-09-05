@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="text-center mt-4">Pokémons</h1>
+<a href="{% url "pokemon_create" %} " class="btn btn-primary m-3">Crear Producto</a>
+
+<div class="d-flex flex-wrap justify-content-center gap-4 mt-3">
+  {% for pokemon in pokemons %}
+    <div class="card" style="width: 18rem;">
+      {% if pokemon.sprites %}
+        <img src="{{ pokemon.sprites }}" class="card-img-top p-3" alt="{{ pokemon.name }}" style="height:200px; width:fit-content; max-width:100%; margin-inline:auto;" />
+      {% else %}
+        <div class="card-img-top p-3 text-center" style="height:200px; display:flex; align-items:center; justify-content:center;">Sin imagen</div>
+      {% endif %}
+      <div class="card-body d-flex flex-column justify-content-between">
+        <h5 class="card-title">{{ pokemon.name|capfirst }}</h5>
+        <p class="card-text mb-1"><strong>Altura:</strong> {{ pokemon.height }}</p>
+        <p class="card-text mb-1"><strong>Peso:</strong> {{ pokemon.weight }}</p>
+        <a href="{% url 'pokemon_details' pokemon.id %}" class="btn btn-primary mt-2">Ver Detalles</a>
+        <a href="{% url 'pokemon_update' pokemon.id %}" class="btn btn-success mt-2">Editar</a>
+        <a href="{% url 'pokemon_delete' pokemon.id %}" class="btn btn-danger mt-2">Eliminar</a>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<!-- Paginación elegante -->
+<nav aria-label="Page navigation" class="mt-4">
+  <ul class="pagination justify-content-center">
+    
+    {% if pokemons.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page=1">&laquo; Primera</a>
+      </li>
+      <li class="page-item">
+        <a class="page-link" href="?page={{ pokemons.previous_page_number }}">&lsaquo; Anterior</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">&laquo; Primera</span></li>
+      <li class="page-item disabled"><span class="page-link">&lsaquo; Anterior</span></li>
+    {% endif %}
+
+    {% for num in pokemons.paginator.page_range %}
+      {% if num > pokemons.number|add:-3 and num < pokemons.number|add:3 %}
+        {% if num == pokemons.number %}
+          <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+        {% else %}
+          <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+
+    {% if pokemons.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ pokemons.next_page_number }}">Siguiente &rsaquo;</a>
+      </li>
+      <li class="page-item">
+        <a class="page-link" href="?page={{ pokemons.paginator.num_pages }}">Última &raquo;</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Siguiente &rsaquo;</span></li>
+      <li class="page-item disabled"><span class="page-link">Última &raquo;</span></li>
+    {% endif %}
+
+  </ul>
+</nav>
+
+{% endblock %}

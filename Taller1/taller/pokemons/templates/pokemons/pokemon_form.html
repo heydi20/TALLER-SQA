@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title%} {%if form.instance.pk %} Editar {% else %}Crear{% endif %} Pokemon{% endblock title%}
+{% load django_bootstrap5 %}
+
+{% block content %}
+    <div class="container text-center">
+        <h1>{%if form.instance.pk %} Editar {% else %}Crear{% endif %} Pokemon</h1>
+        <form method="post" class="form">
+            {% csrf_token %}
+            {% bootstrap_form form %}
+            {% bootstrap_button button_type="submit" content="Guardar"%}
+            {% bootstrap_button button_type="reset" content="Limpiar"%}
+            <a href="{% url 'pokemons' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+        
+    </div>
+
+{% endblock content %}
